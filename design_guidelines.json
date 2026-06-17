@@ -1,0 +1,185 @@
+{
+  "app_name": "Smart Alarm (Alarm Pintar)",
+  "personality": "2 Material You / Expressive",
+  "personality_one_liner": "A calm, tonal morning utility that transforms into an un-ignorable, gamified puzzle experience when it's time to wake up.",
+  "color": {
+    "light": {
+      "surface": "#F8FAF9",
+      "onSurface": "#111827",
+      "surfaceSecondary": "#E8F0EB",
+      "onSurfaceSecondary": "#064E3B",
+      "surfaceTertiary": "#D1E3D8",
+      "onSurfaceTertiary": "#064E3B",
+      "surfaceInverse": "#064E3B",
+      "onSurfaceInverse": "#F8FAF9",
+      "brand": "#059669",
+      "brandPrimary": "#059669",
+      "onBrandPrimary": "#FFFFFF",
+      "brandSecondary": "#34D399",
+      "onBrandSecondary": "#064E3B",
+      "brandTertiary": "#A7F3D0",
+      "onBrandTertiary": "#064E3B",
+      "success": "#16A34A",
+      "onSuccess": "#FFFFFF",
+      "warning": "#D97706",
+      "onWarning": "#FFFFFF",
+      "error": "#DC2626",
+      "onError": "#FFFFFF",
+      "info": "#0F766E",
+      "onInfo": "#FFFFFF",
+      "border": "#D1D5DB",
+      "borderStrong": "#9CA3AF",
+      "divider": "#E5E7EB"
+    },
+    "dark": {
+      "surface": "#0D1311",
+      "onSurface": "#F9FAFB",
+      "surfaceSecondary": "#1A2421",
+      "onSurfaceSecondary": "#A7F3D0",
+      "surfaceTertiary": "#273530",
+      "onSurfaceTertiary": "#D1E3D8",
+      "surfaceInverse": "#F8FAF9",
+      "onSurfaceInverse": "#0D1311",
+      "brand": "#10B981",
+      "brandPrimary": "#10B981",
+      "onBrandPrimary": "#022C22",
+      "brandSecondary": "#059669",
+      "onBrandSecondary": "#F8FAF9",
+      "brandTertiary": "#065F46",
+      "onBrandTertiary": "#F8FAF9",
+      "success": "#22C55E",
+      "onSuccess": "#000000",
+      "warning": "#F59E0B",
+      "onWarning": "#000000",
+      "error": "#EF4444",
+      "onError": "#000000",
+      "info": "#14B8A6",
+      "onInfo": "#000000",
+      "border": "#374151",
+      "borderStrong": "#4B5563",
+      "divider": "#1F2937"
+    }
+  },
+  "typography": {
+    "displayFontFamily": "Space Grotesk",
+    "textFontFamily": "Plus Jakarta Sans",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous tonal spacing. Elements should breathe. Use 'md' or 'lg' between cards.",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": "0",
+  "navigation": "bottom_tabs",
+  "icon_set": "Phosphor",
+  "glassmorphism": {
+    "enabled": true,
+    "do's": [
+      "Use on the bottom tab bar",
+      "Use on sticky headers above scrolling alarm lists",
+      "Use for bottom sheet handles/headers"
+    ],
+    "dont's": [
+      "Do not use on puzzle grid items",
+      "Do not use on regular alarm cards",
+      "Do not use on form inputs"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-glass-effect",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "AlarmList (Home)",
+      "purpose": "Calmly view and toggle active alarms.",
+      "states": {
+        "loading": "Centered spinner in brandPrimary",
+        "empty": "A large outlined clock icon in brandTertiary with the text 'No alarms set' and a pill button to add one.",
+        "error": "Text 'Failed to load alarms' with a Retry button."
+      },
+      "layout": "A single-column list of tonal cards (surfaceSecondary). Each card displays the time in Space Grotesk 2xl, a large Material-style toggle switch, and small pill indicators for repeat days. A floating action button (FAB) sits at the bottom right in brandPrimary for adding a new alarm."
+    },
+    {
+      "name": "AddEditAlarm",
+      "purpose": "Configure time, days, sound, and puzzle difficulty.",
+      "states": {
+        "loading": "Skeleton of the form fields.",
+        "empty": "N/A",
+        "error": "Validation error text below missing inputs."
+      },
+      "layout": "Presented as a full-screen sheet. The top features an oversized time picker with Space Grotesk numbers. Below are tonal sections (surfaceSecondary) for 'Repeat Days' (selectable pills), 'Puzzle Type' (horizontal scroll of chips for Math, Logic, Word), 'Sound', and 'Volume'. Sticky 'Save' CTA at the bottom."
+    },
+    {
+      "name": "Ringing",
+      "purpose": "Un-ignorable screen that forces wakefulness.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "N/A"
+      },
+      "layout": "Full-screen takeover ignoring safe area at the top. Uses a pulsing gradient background (warning to error colors for urgency). Giant shaking clock in Space Grotesk. A heavy 'Slide to Stop/Solve' swipe-to-confirm button at the bottom thumb zone to prevent accidental dismissals."
+    },
+    {
+      "name": "PuzzleChallenge",
+      "purpose": "The gamified challenge the user must pass to dismiss the alarm.",
+      "states": {
+        "loading": "N/A",
+        "empty": "N/A",
+        "error": "Shake animation and red flash on wrong answer."
+      },
+      "layout": "Gamified UI. Top bar with a countdown timer or progress dots. Center area holds the logic puzzle or large math problem. The bottom half is a large, chunky numpad or multiple-choice buttons (surfaceTertiary keys with pill radius). Immediate haptic feedback on every key press."
+    }
+  ],
+  "haptics": {
+    "toggle_alarm": "selection",
+    "puzzle_key_press": "light",
+    "puzzle_error": "error",
+    "puzzle_success": "success",
+    "slide_to_stop": "heavy",
+    "ringing_loop": "continuous heavy vibration"
+  },
+  "images": {
+    "empty_state_illustration": {
+      "alt": "A minimal, abstract illustration of a sleeping moon and clock, using the brand's mint and emerald tonal palette."
+    },
+    "puzzle_success_burst": {
+      "alt": "A small celebratory abstract confetti burst in brand colors used when the user solves the puzzle."
+    }
+  },
+  "instructions_to_main_agent": [
+    "Colors: Extract the nested 'light' and 'dark' objects inside the 'color' block depending on the active theme. Do not use generic blues or indigos.",
+    "Typography: Use Space Grotesk for all times, numbers, and the giant ringing clock. Use Plus Jakarta Sans for UI text, labels, and settings.",
+    "Layout: Enforce Material You tonal layering. Cards should have no shadow (shadow_tier 0) and instead rely on surfaceSecondary/surfaceTertiary contrast.",
+    "Ringing State: This screen must override the calm mint palette with the warning/error colors (rust/crimson) to create an urgent, high-energy environment. Implement a continuous shake animation on the clock using react-native-reanimated.",
+    "Puzzle UI: The numpad for the math challenge must have massive hit targets (at least 64x64pt) because users will be groggy. Use pill radius for the keys.",
+    "Haptics: Integrate expo-haptics aggressively on the puzzle screen (every key press) and error vibrations for wrong answers. This tactile feedback is crucial for a wake-up app.",
+    "Note on Images: The image_selector_tool failed due to stock provider unavailability. Build the empty state using a large Phosphor icon (e.g., Moon or Alarm) inside a brandTertiary tinted circle instead of relying on external images."
+  ]
+}
