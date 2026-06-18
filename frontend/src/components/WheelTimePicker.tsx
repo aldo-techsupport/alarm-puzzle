@@ -105,10 +105,9 @@ export function WheelTimePicker({
   return (
     <View style={styles.wrap}>
       <View
-        pointerEvents="none"
         style={[
           styles.highlight,
-          { backgroundColor: colors.surfaceTertiary, borderColor: colors.brandPrimary },
+          { backgroundColor: colors.surfaceTertiary, borderColor: colors.brandPrimary, pointerEvents: "none" },
         ]}
       />
       <View style={styles.columns}>
